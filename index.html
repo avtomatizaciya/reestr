@@ -1,0 +1,93 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Реестр договоров - программа сама читает договоры и ведёт их реестр на вашем сервере</title>
+<meta name="description" content="Программа для Windows: читает договор из PDF, скана, Word или фото, записывает в реестр стороны, номер, дату, предмет, сумму и срок, раскладывает файлы в архив и напоминает об истекающих. Ставится на сервер компании, сотрудники работают в браузере. Договоры не уходят наружу.">
+<style>
+:root{--bg:#fff;--soft:#f6f9fc;--ink:#0a2540;--ink2:#425466;--mut:#6b7c93;--line:#e3e8ee;--a:#635bff;--ok:#0e9f6e;--bad:#e5484d;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Helvetica Neue",Arial,system-ui,sans-serif}
+a{color:var(--a)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+header a{text-decoration:none;color:var(--ink2);font-size:15px}header .logo{font-weight:700;color:var(--ink);margin-right:auto}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.02em;margin:48px 0 14px}
+.lead{font-size:19px;color:var(--ink2);max-width:760px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1 inherit;text-decoration:none;border-radius:999px;padding:15px 26px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.note{color:var(--mut);font-size:14px}
+section{padding:44px 0;border-top:1px solid var(--line)}h2{font-size:28px;letter-spacing:-.01em;margin:0 0 18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.c{background:var(--soft);border-radius:14px;padding:20px}
+.c h3{margin:0 0 6px;font-size:17px}.c p{margin:0;color:var(--ink2);font-size:15px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}.shots figure{margin:0}.shots img{width:100%;display:block;border:1px solid var(--line);border-radius:12px}
+.shots figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.buy{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.price{font-size:40px;font-weight:700;letter-spacing:-.02em}.price small{font-size:16px;color:var(--mut);font-weight:500}
+form{background:var(--soft);border-radius:16px;padding:22px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;color:var(--ink2)}
+input[type=text]{font:16px inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input.code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase}
+.msg{font-size:15px;min-height:1em}.msg.bad{color:var(--bad)}
+ol li,ul li{margin:4px 0}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+@media (max-width:760px){.g3,.shots,.buy{grid-template-columns:1fr}.btn{width:100%}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="../">Автоматизация и дашборды</a><a href="../programmy/">Программы</a><a href="#kupit">Купить</a></div></header>
+<main class="wrap">
+
+<h1>Реестр договоров</h1>
+<p class="lead">Сотрудник отдаёт программе файл договора: PDF, скан, Word или фото. Программа сама читает его, записывает в реестр стороны, номер, дату, предмет, сумму и срок, даёт файлу понятное имя и кладёт в архив. Нужный договор находится за секунды, об истекающих программа напоминает заранее.</p>
+<div class="row"><a class="btn p" href="#kupit">Купить, 60 000 ₽</a><a class="btn" href="https://github.com/avtomatizaciya/reestr/releases/latest/download/ReestrDogovorov-Setup.exe">Скачать установщик</a></div>
+<p class="note">Ставится один раз на сервер или компьютер компании: Windows 10 и 11, 64 бит, файл около 160 МБ, для установки нужны права администратора. Сотрудники работают в браузере по внутренней сети, на их компьютеры ничего ставить не надо. Без лицензии программа работает в демо-режиме: реестр, поиск и выгрузка открыты, новые договоры не принимаются. Windows может предупредить, что издатель неизвестен: программа новая.</p>
+
+<section><h2>Что умеет</h2><div class="g3">
+<div class="c"><h3>Сама читает договор</h3><p>PDF и сканы, Word, RTF, Excel, фото. Текст со сканов распознаёт на вашем сервере. Приложения и допсоглашения прикрепляет к своему договору.</p></div>
+<div class="c"><h3>Ведёт реестр</h3><p>Стороны, номер, дата, предмет, сумма, срок действия. Реестр открывается в браузере и выгружается в Excel.</p></div>
+<div class="c"><h3>Находит за секунды</h3><p>Поиск по контрагенту, номеру, предмету и тексту договора. Вопрос можно задать обычными словами.</p></div>
+<div class="c"><h3>Напоминает о сроках</h3><p>Показывает договоры, которые скоро истекают, и напоминает заранее тем, кого назначит администратор.</p></div>
+<div class="c"><h3>Права сотрудников</h3><p>У каждого свой вход. Разделы общие, кадровые и ВЭД: кадровые договоры видят только те, кому положено. Все действия записываются в журнал.</p></div>
+<div class="c"><h3>Договоры не уходят наружу</h3><p>База, архив и распознавание находятся на вашем сервере. Для обработки договоров интернет не нужен, резервные копии программа делает сама.</p></div>
+</div></section>
+
+<section><h2>Как выглядит</h2><div class="shots">
+<figure><img src="1.png" alt="Реестр договоров в браузере" loading="lazy"><figcaption>Реестр: все договоры компании в одном окне</figcaption></figure>
+<figure><img src="2.png" alt="Карточка договора со сторонами, суммой и сроком" loading="lazy"><figcaption>Карточка договора: что программа прочитала из файла</figcaption></figure>
+<figure><img src="3.png" alt="Поиск договора вопросом обычными словами" loading="lazy"><figcaption>«Спросить»: поиск обычными словами</figcaption></figure>
+<figure><img src="4.png" alt="Права сотрудника по разделам" loading="lazy"><figcaption>Права сотрудника: какие разделы он видит и что может делать</figcaption></figure>
+</div>
+<p class="note">Снимки на вымышленных договорах. Подробно - в <a href="https://github.com/avtomatizaciya/reestr/releases/latest/download/Reestr-Dogovorov-Instrukciya.pdf">инструкции</a>.</p></section>
+
+<section id="kupit"><h2>Купить</h2><div class="buy">
+<div><div class="price">60 000 ₽ <small>за один сервер, один раз</small></div>
+<p>Лицензия бессрочная, число сотрудников и рабочих мест не ограничено. Обновления входят в цену в течение года с выдачи лицензии; после этого установленная версия продолжает работать.</p>
+<ol><li><a href="https://github.com/avtomatizaciya/reestr/releases/latest/download/ReestrDogovorov-Setup.exe">Скачайте</a> и установите программу на сервер. В демо-режиме посмотрите, как она работает.</li>
+<li>В окне программы откройте «Поддержка и лицензия» и скопируйте код компьютера.</li>
+<li>Пришлите код и реквизиты компании: выставим счёт. После оплаты пришлём файл лицензии, он загружается в том же разделе окна.</li></ol>
+<p class="note">Оплата по счёту для организаций и предпринимателей, НДС не облагается. Закрывающие документы - по запросу.</p></div>
+<form id="f" novalidate>
+<label>Код компьютера (из раздела «Поддержка и лицензия»)<input class="code" type="text" id="code" maxlength="24" autocomplete="off" spellcheck="false" placeholder="A1B2C3-D4E5F6-0718A9"></label>
+<label>Организация или ИП<input type="text" id="who" maxlength="200" autocomplete="organization"></label>
+<label>ИНН<input type="text" id="inn" maxlength="12" inputmode="numeric"></label>
+<a class="btn p" id="tg" href="https://t.me/pyankov_vv" target="_blank" rel="noopener">Написать в Telegram</a>
+<a class="btn" id="mail" href="mailto:pyankov.v.v@mail.ru">Написать на почту</a>
+<div class="msg" id="msg"></div>
+<p class="note">Форма ничего не отправляет сама: она подставляет код и реквизиты в текст вашего сообщения. Код можно прислать и позже.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap">Индивидуальный предприниматель Пьяньков Валерий Владимирович · ИНН 503013006986 · <a href="oferta/">Условия лицензии</a> · <a href="https://t.me/pyankov_vv" rel="noopener">Telegram</a></div></footer>
+<script>
+'use strict';
+const TG = 'https://t.me/pyankov_vv', MAIL = 'pyankov.v.v@mail.ru';
+const $ = (id) => document.getElementById(id);
+const okCode = (s) => /^[0-9A-F]{6}-[0-9A-F]{6}-[0-9A-F]{6}$/.test(s);
+const code0 = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase();
+if (okCode(code0)) { $('code').value = code0; location.hash = 'kupit'; }   // пришли из программы - сразу к покупке
+function links() {
+  const c = $('code').value.trim().toUpperCase(), who = $('who').value.trim(), inn = $('inn').value.trim();
+  const m = $('msg'); m.className = 'msg'; m.textContent = '';
+  if (c && !okCode(c)) { m.className = 'msg bad'; m.textContent = 'Код компьютера - три группы по 6 знаков через дефис, как в разделе «Поддержка и лицензия».'; }
+  const text = 'Здравствуйте! Хочу купить «Реестр договоров».' + (okCode(c) ? ' Код компьютера: ' + c + '.' : '')
+    + (who ? ' ' + who + '.' : '') + (inn ? ' ИНН ' + inn + '.' : '');
+  $('tg').href = TG + '?text=' + encodeURIComponent(text);
+  $('mail').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Реестр договоров - покупка') + '&body=' + encodeURIComponent(text);
+}
+for (const id of ['code', 'who', 'inn']) $(id).addEventListener('input', links);
+links();
+</script>
+</body></html>
